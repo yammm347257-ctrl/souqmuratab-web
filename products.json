@@ -9,5 +9,16 @@
     "affiliate_url": "#preview",
     "expires_at": "",
     "fulfillment_type": "affiliate"
+  },
+  {
+    "sku": "TRD-003",
+    "section": "trending_now",
+    "title": "جاكيت رجالي شتوي مبطّن دافئ",
+    "short_desc": "جاكيت كاجوال سميك للخريف والشتاء، بألوان كحلي وأسود وكاكي ومقاسات حتى XL.",
+    "price_sar": 78,
+    "source_platform": "temu",
+    "affiliate_url": "https://temu.to/k/ekeu6mxvr4t",
+    "expires_at": "",
+    "fulfillment_type": "affiliate"
   }
 ]

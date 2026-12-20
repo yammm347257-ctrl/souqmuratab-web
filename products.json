@@ -22,5 +22,17 @@
     "image_url": "images/TRD-003.jpg",
     "expires_at": "",
     "fulfillment_type": "affiliate"
+  },
+  {
+    "sku": "DIG-001",
+    "section": "digital",
+    "title": "مخطط يومي ومنظم مهام قابل للطباعة",
+    "short_desc": "ملف PDF عربي بدون تواريخ: أهم 3 مهام، جدول بالساعات، متابعة عادات وملاحظات. اطبع ما تحتاج أو استخدمه على التابلت.",
+    "price_sar": 19,
+    "source_platform": "souqmuratab",
+    "affiliate_url": "mailto:info@souqmuratab.com?subject=DIG-001",
+    "image_url": "images/DIG-001.jpg",
+    "expires_at": "",
+    "fulfillment_type": "digital_instant"
   }
 ]

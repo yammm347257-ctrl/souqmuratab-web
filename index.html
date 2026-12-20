@@ -214,6 +214,12 @@
       font-size: 14px;
       position: relative;
     }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
     .expiry-badge {
       position: absolute;
       top: 10px;
@@ -455,7 +461,10 @@
       const price = pv !== "" ? esc(pv) + " ر.س" : "";
       const url = esc(item.affiliate_url || item.url || "#");
       const exp = isTr && item.expires_at ? '<span class="expiry-badge">ينتهي: ' + esc(item.expires_at) + "</span>" : "";
-      return '<article class="card"><div class="thumb">' + sku + exp + '</div><div class="card-body"><h3 class="card-title">' + title + '</h3><p class="card-desc">' + desc + '</p><div class="card-foot"><span class="price">' + price + '</span><a class="cta-btn" href="' + url + '" target="_blank" rel="noopener">عرض المنتج</a></div></div></article>';
+            const thumb = item.image_url
+        ? '<img src="' + esc(item.image_url) + '" alt="' + title + '" loading="lazy" onerror="this.parentNode.textContent=this.parentNode.dataset.sku">'
+        : sku;
+      return '<article class="card"><div class="thumb" data-sku="' + sku + '">' + thumb + exp + '</div><div class="card-body"><h3 class="card-title">' + title + '</h3><p class="card-desc">' + desc + '</p><div class="card-foot"><span class="price">' + price + '</span><a class="cta-btn" href="' + url + '" target="_blank" rel="noopener">عرض المنتج</a></div></div></article>';
     }
     function render() {
       const q = searchQuery.trim().toLowerCase();

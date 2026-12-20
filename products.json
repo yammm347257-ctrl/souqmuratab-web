@@ -1,75 +1,9 @@
 [
   {
-    "sku": "DIG-001",
-    "section": "digital",
-    "title": "منظم المهام والميزانية الشهري",
-    "short_desc": "ملف جاهز للطباعة والاستخدام الرقمي لترتيب المصاريف والالتزامات الشهرية.",
-    "price_sar": 19,
-    "source_platform": "souqmuratab",
-    "affiliate_url": "#preview",
-    "expires_at": "",
-    "fulfillment_type": "digital"
-  },
-  {
-    "sku": "TRD-001",
-    "section": "trending_now",
-    "title": "اضاءة شاشة مكتبية معلقة بتعتيم هادئ",
-    "short_desc": "توفر اضاءة موجهة على المكتب بدون انعكاس مزعج على شاشة اللابتوب.",
-    "price_sar": 89,
-    "source_platform": "amazon",
-    "affiliate_url": "#preview",
-    "expires_at": "2026-12-31",
-    "fulfillment_type": "affiliate"
-  },
-  {
-    "sku": "TRD-002",
-    "section": "trending_now",
-    "title": "صندوق اخفاء وتنظيم اسلاك المكتب",
-    "short_desc": "يجمع التوصيلة والشواحن داخل علبة مرتبة تحمي الاسلاك من الغبار.",
-    "price_sar": 45,
-    "source_platform": "aliexpress",
-    "affiliate_url": "#preview",
-    "expires_at": "2026-12-31",
-    "fulfillment_type": "affiliate"
-  },
-  {
-    "sku": "OFF-001",
-    "section": "office_desk",
-    "title": "حامل لابتوب المنيوم قابل للطي",
-    "short_desc": "يرفع الشاشة لمستوى العين مع تهوية سفلية مريحة.",
-    "price_sar": 65,
-    "source_platform": "amazon",
-    "affiliate_url": "#preview",
-    "expires_at": "",
-    "fulfillment_type": "affiliate"
-  },
-  {
-    "sku": "OFF-002",
-    "section": "office_desk",
-    "title": "منظم ادراج مكتبي متعدد المقاسات",
-    "short_desc": "قطع شفافة قابلة للترتيب لفرز الاقلام والمشابك.",
-    "price_sar": 34,
-    "source_platform": "temu",
-    "affiliate_url": "#preview",
-    "expires_at": "",
-    "fulfillment_type": "affiliate"
-  },
-  {
-    "sku": "OFF-003",
-    "section": "office_desk",
-    "title": "مفرش مكتب جلدي مقاوم للماء",
-    "short_desc": "يحمي سطح المكتب ويوفر حركة سلسة للفأرة.",
-    "price_sar": 39,
-    "source_platform": "shein",
-    "affiliate_url": "#preview",
-    "expires_at": "",
-    "fulfillment_type": "affiliate"
-  },
-  {
     "sku": "OFF-004",
     "section": "office_desk",
-    "title": "مشابك سيليكون لتثبيت اسلاك الشحن",
-    "short_desc": "تمنع سقوط الاسلاك خلف المكتب وتحفظها في مكان ثابت.",
+    "title": "مشابك سيليكون لتثبيت أسلاك الشحن",
+    "short_desc": "تمنع سقوط الأسلاك خلف المكتب وتحفظها في مكان ثابت.",
     "price_sar": 18,
     "source_platform": "aliexpress",
     "affiliate_url": "#preview",

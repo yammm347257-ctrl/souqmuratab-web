@@ -8,7 +8,20 @@ button.act{background:#14532d;color:#fff;border:0;border-radius:10px;padding:12p
 .preview{padding:20px;overflow:auto;max-height:100vh}.store{background:#fff;border-radius:18px;overflow:hidden;border:1px solid #ddd}.head{padding:22px;color:#fff}.nav{display:flex;gap:8px;flex-wrap:wrap;padding:14px}.nav span{border:1px solid #ccc;border-radius:999px;padding:8px 14px}.grid{display:grid;gap:14px;padding:16px}.prod{border:1px solid #ddd;border-radius:14px;padding:16px}.icons{display:flex;gap:14px;padding:16px;justify-content:center}.icons a{font-size:28px;text-decoration:none}
 .note{background:#fff7e6;border:1px solid #f0c36d;border-radius:12px;padding:12px}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #eee;padding:10px;text-align:right}
 @media(max-width:1000px){.wrap{grid-template-columns:1fr}.main,.preview{max-height:none}}
-</style></head><body><div class="wrap">
+</style></head><body><div id="gate" style="position:fixed;inset:0;background:#14532d;display:flex;align-items:center;justify-content:center;z-index:99">
+<div style="background:#fff;border-radius:18px;padding:28px;max-width:420px;width:92%">
+<h2>دخول لوحة تحكم سوق مرتب</h2>
+<label>البريد الإلكتروني</label><input id="loginEmail" type="email">
+<label>كلمة السر</label><input id="loginPass" type="password">
+<button class="act orange" style="width:100%" onclick="doLogin()">دخول</button>
+<p id="gateMsg"></p></div></div>
+<script>
+async function hash(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function doLogin(){const e=loginEmail.value.trim(),pw=loginPass.value;if(!e||!pw){gateMsg.textContent='دخل البريد وكلمة السر';return}
+const saved=localStorage.getItem('adminLogin');
+if(!saved){localStorage.setItem('adminLogin',JSON.stringify({email:e,hash:await hash(pw)}));gate.style.display='none';alert('تسجل دخولك، احفظ بريدك وكلمة سرك')}
+else{const a=JSON.parse(saved);if(a.email===e&&a.hash===await hash(pw))gate.style.display='none';else gateMsg.textContent='البريد أو كلمة السر غلط'}}
+</script><div class="wrap">
 <aside class="side"><h2>لوحة تحكم سوق مرتب</h2><p>الزائر ما يشوفها. دخولك برابطك الخاص وبريدك وكلمة سرك.</p>
 <button class="on" onclick="show('home',this)">🏠 الرئيسية</button>
 <button onclick="show('products',this)">📦 إضافة المنتجات</button>

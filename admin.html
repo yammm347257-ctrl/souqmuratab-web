@@ -24,7 +24,10 @@ button.act{background:#14532d;color:#fff;border:0;border-radius:10px;padding:12p
 <button onclick="show('help',this)">🆘 المساعدة والبدائل</button>
 </aside>
 <main class="main">
-<section id="home" class="card on"><h2>الرئيسية</h2><p class="note">اضغط أي خانة على اليمين، تفتح لك مرحلتها بس، مو المتجر كله مفتوح. عدّل واحفظ، وشوف النتيجة في المعاينة.</p><p>المنتجات: <b id="count"></b></p><button class="act" onclick="resetAll()">رجوع للأصل</button></section>
+<section id="home" class="card on"><h2>الرئيسية</h2><p class="note">اضغط أي خانة على اليمين، تفتح لك مرحلتها بس، مو المتجر كله مفتوح. عدّل واحفظ، وشوف النتيجة في المعاينة.</p><p>المنتجات: <b id="count"></b></p><button class="act" onclick="resetAll()">رجوع للأصل</button>
+<button class="act orange" onclick="saveGithub()">حفظ في GitHub</button>
+<button class="act gray" onclick="loadGithub()">جلب آخر نسخة من GitHub</button>
+<p class="note">أي تعديل هنا ينحفظ في GitHub، وأي تعديل في GitHub يظهر هنا عند الجلب.</p></section>
 <section id="products" class="card"><h2>📦 إضافة المنتجات</h2>
 <label>نوع المنتج</label><select id="kind"><option>منتج رقمي خاص</option><option>منتج عمولة</option></select>
 <label>رمز المنتج</label><input id="sku"><label>اسم المنتج</label><input id="ptitle">
@@ -118,6 +121,13 @@ function addCoupon(){if(!couponCode.value)return;s.coupons=s.coupons||[];s.coupo
 function delCoupon(i){s.coupons.splice(i,1);render()}
 function downloadBackup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));a.download='souqmuratab-backup.json';a.click()}
 function restoreBackup(){const f=restoreFile.files[0];if(!f)return;f.text().then(t=>{s=JSON.parse(t);render();alert('تمت الاستعادة')})}
+async function loadGithub(){try{const r=await fetch('settings.json?'+Date.now());const cfg=await r.json();Object.assign(s,cfg);render();alert('جبت آخر نسخة من GitHub')}catch(e){alert('ما قدرت أجلب النسخة')}}
+async function saveGithub(){let token=localStorage.getItem('ghToken');if(!token){token=prompt('حط مفتاح GitHub حقك هنا مرة واحدة، ينحفظ في متصفحك بس');if(!token)return;localStorage.setItem('ghToken',token)}
+const api='https://api.github.com/repos/yammm347257-ctrl/souqmuratab-web/contents/settings.json';
+const cur=await fetch(api,{headers:{Authorization:'Bearer '+token}}).then(r=>r.json());
+const body={message:'Update store settings from admin panel',content:btoa(unescape(encodeURIComponent(JSON.stringify(s,null,2)))),sha:cur.sha,branch:'main'};
+const res=await fetch(api,{method:'PUT',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)});
+alert(res.ok?'انحفظ في GitHub وبيظهر في المتجر':'ما انحفظ، تأكد من المفتاح')}
 function resetAll(){if(confirm('ترجع التجريبية للأصل؟')){s=structuredClone(original);render()}}
 render();
 </script></body></html>

@@ -257,5 +257,5 @@ modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('s
 document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('show');});
 </script>
 
-</body>
+<script>fetch('settings.json').then(r=>r.json()).then(cfg=>{document.title=cfg.storeName;const h=document.querySelector('h1');if(h)h.textContent=cfg.storeName;document.querySelectorAll('header,.header,.topbar').forEach(e=>e.style.background=cfg.headColor);document.body.style.background=cfg.bgColor;}).catch(()=>{})</script></body>
 </html>

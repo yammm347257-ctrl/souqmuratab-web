@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة تحكم سوق مرتب</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#f6f0e4;color:#17352b;font-size:18px}
+.wrap{display:grid;grid-template-columns:300px 1fr 1fr;min-height:100vh}.side{background:#14532d;color:#fff;padding:18px}.side button{display:block;width:100%;text-align:right;background:transparent;color:#fff;border:0;padding:14px;border-radius:12px;font-size:18px;cursor:pointer}.side button:hover,.side button.on{background:#ffffff2b}
+.main{padding:20px;overflow:auto;max-height:100vh}.card{background:#fff;border:1px solid #ddd;border-radius:16px;padding:18px;margin:14px 0;display:none}.card.on{display:block}
+label{display:block;font-weight:700;margin-top:12px}input,select,textarea{width:100%;padding:12px;margin-top:5px;border:1px solid #bbb;border-radius:10px;font-size:17px}
+button.act{background:#14532d;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-size:17px;cursor:pointer;margin:6px 2px}.orange{background:#e86a17!important}.red{background:#b42318!important}.gray{background:#555!important}
+.preview{padding:20px;overflow:auto;max-height:100vh}.store{background:#fff;border-radius:18px;overflow:hidden;border:1px solid #ddd}.head{padding:22px;color:#fff}.nav{display:flex;gap:8px;flex-wrap:wrap;padding:14px}.nav span{border:1px solid #ccc;border-radius:999px;padding:8px 14px}.grid{display:grid;gap:14px;padding:16px}.prod{border:1px solid #ddd;border-radius:14px;padding:16px}.icons{display:flex;gap:14px;padding:16px;justify-content:center}.icons a{font-size:28px;text-decoration:none}
+.note{background:#fff7e6;border:1px solid #f0c36d;border-radius:12px;padding:12px}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #eee;padding:10px;text-align:right}
+@media(max-width:1000px){.wrap{grid-template-columns:1fr}.main,.preview{max-height:none}}
+</style></head><body><div class="wrap">
+<aside class="side"><h2>لوحة تحكم سوق مرتب</h2><p>الزائر ما يشوفها. دخولك برابطك الخاص وبريدك وكلمة سرك.</p>
+<button class="on" onclick="show('home',this)">🏠 الرئيسية</button>
+<button onclick="show('products',this)">📦 إضافة المنتجات</button>
+<button onclick="show('name',this)">✏️ اسم المتجر ووصفه</button>
+<button onclick="show('colors',this)">🎨 الألوان والشكل</button>
+<button onclick="show('icons',this)">🔗 الأيقونات والروابط</button>
+<button onclick="show('sections',this)">🗂️ الأقسام</button>
+<button onclick="show('links',this)">🌐 الربط والحسابات</button>
+<button onclick="show('help',this)">🆘 المساعدة والبدائل</button>
+</aside>
+<main class="main">
+<section id="home" class="card on"><h2>الرئيسية</h2><p class="note">اضغط أي خانة على اليمين، تفتح لك مرحلتها بس، مو المتجر كله مفتوح. عدّل واحفظ، وشوف النتيجة في المعاينة.</p><p>المنتجات: <b id="count"></b></p><button class="act" onclick="resetAll()">رجوع للأصل</button></section>
+<section id="products" class="card"><h2>📦 إضافة المنتجات</h2>
+<label>نوع المنتج</label><select id="kind"><option>منتج رقمي خاص</option><option>منتج عمولة</option></select>
+<label>رمز المنتج</label><input id="sku"><label>اسم المنتج</label><input id="ptitle">
+<label>القسم</label><select id="psec"></select><label>السعر بالريال</label><input id="price" type="number">
+<label>وصف قصير</label><textarea id="pdesc"></textarea><label>رابط المنتج أو ملفه</label><input id="plink">
+<button class="act orange" onclick="addP()">إضافة المنتج</button>
+<table><thead><tr><th>المنتج</th><th>السعر</th><th>إجراء</th></tr></thead><tbody id="rows"></tbody></table></section>
+<section id="name" class="card"><h2>✏️ اسم المتجر ووصفه</h2>
+<label>اسم المتجر</label><input id="storeName"><label>وصف المتجر</label><input id="storeDesc">
+<label>عنوان الترحيب</label><input id="heroTitle"><label>كلام الترحيب</label><textarea id="heroText"></textarea>
+<label>كلام أسفل الموقع</label><input id="footerText"><button class="act" onclick="applyAll()">حفظ</button></section>
+<section id="colors" class="card"><h2>🎨 الألوان والشكل</h2>
+<label>لون الترويسة</label><input type="color" id="headColor"><label>لون الخلفية</label><input type="color" id="bgColor">
+<label>لون زر الشراء</label><input type="color" id="btnColor"><label>لون الكلام</label><input type="color" id="textColor">
+<label>حجم خط العنوان</label><input type="range" id="titleSize" min="24" max="56">
+<label>عدد أعمدة المنتجات</label><select id="cols"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+<button class="act" onclick="applyAll()">حفظ الشكل</button></section>
+<section id="icons" class="card"><h2>🔗 الأيقونات والروابط</h2>
+<p>إضافة حذف تعديل: تضيف أيقونة تنضاف في سطر الأيقونات تحت على طول، وتختار أيقونة وتحذفها، وتعدل رابطها. تغيير مكان الأيقونة خيار ثاني لحاله.</p>
+<div id="iconList"></div>
+<label>اسم الأيقونة — مثال: Instagram</label><input id="iconName" placeholder="مثال: يوتيوب">
+<label>شعار الأيقونة</label><input id="iconEmoji" placeholder="مثال: ▶️">
+<label>رابط الأيقونة</label><input id="iconUrl" placeholder="https://">
+<button class="act orange" onclick="addIcon()">إضافة</button></section>
+<section id="sections" class="card"><h2>🗂️ الأقسام</h2><div id="secList"></div>
+<label>قسم جديد</label><input id="newSec"><button class="act orange" onclick="addSec()">إضافة قسم</button></section>
+<section id="links" class="card"><h2>🌐 الربط والحسابات</h2>
+<p>المتجر الحي: souqmuratab.com</p><p>المخزن الرئيسي: GitHub — لا تعطي صلاحيته لأحد.</p>
+<p>النطاق والبريد: Cloudflare — للتجديد فقط.</p><p>واتساب: Kapso — الرد الذكي شغال.</p>
+<p>رابط لوحتك الخاص بعد الدمج يكون مثل: souqmuratab.com/admin وبكلمة سرك وبريدك. الزائر على الرابط العام ما يشوف اللوحة.</p></section>
+<section id="help" class="card"><h2>🆘 المساعدة والبدائل</h2>
+<p>لو غاب نور: عدّل من هذه اللوحة، أو استعن بفني أو ذكاء اصطناعي يدخل اللوحة ويساعدك، وبعد ما ينتهي غيّر كلمة السر وينتهي دخوله.</p>
+<p>لا تحذف ملفات GitHub، ولا تغير روابط العمولة، ولا تلمس إعدادات Cloudflare إلا للتجديد.</p></section>
+</main>
+<div class="preview"><h2>معاينة المتجر</h2><div class="store" id="store">
+<div class="head" id="head"><h1 id="vName"></h1><div id="vDesc"></div></div>
+<div class="nav" id="nav"></div><div style="padding:0 16px"><h3 id="vHero"></h3><p id="vHeroText"></p></div>
+<div class="grid" id="grid"></div><div class="icons" id="iconsView"></div>
+<div style="text-align:center;padding:14px" id="vFooter"></div></div></div>
+</div>
+<script>
+const original={storeName:'سوق مرتب',storeDesc:'رقميات • مطبوعات • مختارات',heroTitle:'أهلًا بك في سوق مرتب',heroText:'منتجات مختارة بعناية وملفات رقمية تنظم يومك.',footerText:'سوق مرتب — رقميات • مطبوعات • مختارات',headColor:'#14532d',bgColor:'#f6f0e4',btnColor:'#e86a17',textColor:'#17352b',titleSize:34,cols:3,icons:[{name:'واتساب',emoji:'💬',url:'https://wa.me/'},{name:'TikTok',emoji:'🎵',url:'https://tiktok.com/@souqmuratab'},{name:'Instagram',emoji:'📷',url:'https://instagram.com/souqmuratab'},{name:'Facebook',emoji:'👍',url:'https://facebook.com/'},{name:'البريد',emoji:'✉️',url:'mailto:souqmuratab@gmail.com'}],sections:['الرئيسية','رقميات ومطبوعات','مختارات','رائج الآن'],products:[{title:'مخطط يومي قابل للطباعة',price:19,desc:'نظم يومك',active:true},{title:'مشابك سيليكون للأسلاك',price:9,desc:'تمنع سقوط الأسلاك',active:true}]};
+let s=JSON.parse(localStorage.getItem('fullPanel')||'null')||structuredClone(original); if(!s.icons||!s.icons.length)s.icons=structuredClone(original.icons);
+function show(id,btn){document.querySelectorAll('.card').forEach(c=>c.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.side button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}
+function fill(){['storeName','storeDesc','heroTitle','heroText','footerText','headColor','bgColor','btnColor','textColor','titleSize','cols',].forEach(k=>document.getElementById(k).value=s[k]);
+psec.innerHTML=s.sections.slice(1).map(x=>`<option>${x}</option>`).join('');
+secList.innerHTML=s.sections.map((x,i)=>`<div>${x} <button class="act gray" onclick="renameSec(${i})">تعديل</button><button class="act red" onclick="delSec(${i})">إلغاء</button></div>`).join('')}
+function render(){vName.textContent=s.storeName;vDesc.textContent=s.storeDesc;vHero.textContent=s.heroTitle;vHeroText.textContent=s.heroText;vFooter.textContent=s.footerText;
+head.style.background=s.headColor;store.style.background=s.bgColor;store.style.color=s.textColor;vName.style.fontSize=s.titleSize+'px';
+nav.innerHTML=s.sections.map(x=>`<span>${x}</span>`).join('');
+grid.style.gridTemplateColumns=`repeat(${s.cols},1fr)`;
+grid.innerHTML=s.products.filter(p=>p.active!==false).map(p=>`<div class="prod"><h3>${p.title}</h3><p>${p.desc}</p><b>${p.price} ر.س</b><br><button class="act" style="background:${s.btnColor}">شراء</button></div>`).join('');
+iconsView.innerHTML=(s.icons||[]).map(x=>`<a href="${x.url}" title="${x.name}">${x.emoji}</a>`).join('');
+iconList.innerHTML=(s.icons||[]).map((x,i)=>`<div>${x.emoji} ${x.name} <button class="act gray" onclick="editIcon(${i})">تعديل</button><button class="act red" onclick="delIcon(${i})">حذف</button></div>`).join('');
+rows.innerHTML=s.products.map((p,i)=>`<tr style="opacity:${p.active===false?.45:1}"><td>${p.title}</td><td>${p.price} ر.س</td><td><button class="act gray" onclick="toggleP(${i})">${p.active===false?'تفعيل':'إيقاف'}</button><button class="act red" onclick="delP(${i})">حذف</button></td></tr>`).join('');
+count.textContent=s.products.length;localStorage.setItem('fullPanel',JSON.stringify(s));fill()}
+function applyAll(){['storeName','storeDesc','heroTitle','heroText','footerText','headColor','bgColor','btnColor','textColor','titleSize','cols',].forEach(k=>s[k]=document.getElementById(k).value);render();alert('انحفظ في التجريبية')}
+function addP(){if(!ptitle.value||!price.value){alert('اكتب اسم المنتج وسعره');return}s.products.push({title:ptitle.value,price:Number(price.value),desc:pdesc.value,active:true});ptitle.value=price.value=pdesc.value='';render()}
+function toggleP(i){s.products[i].active=s.products[i].active===false?true:false;render()}
+function delP(i){if(confirm('تحذف المنتج؟ تقدر ترجعه بإضافته من جديد')){s.products.splice(i,1);render()}}
+function addSec(){if(!newSec.value)return;s.sections.push(newSec.value);newSec.value='';render()}
+function renameSec(i){const v=prompt('اسم القسم',s.sections[i]);if(v){s.sections[i]=v;render()}}
+function delSec(i){if(confirm('تلغي القسم؟')){s.sections.splice(i,1);render()}}
+function addIcon(){if(!iconName.value||!iconUrl.value){alert('اكتب اسم الأيقونة ورابطها');return}s.icons=s.icons||[];s.icons.push({name:iconName.value,emoji:iconEmoji.value||'🔗',url:iconUrl.value});iconName.value=iconEmoji.value=iconUrl.value='';render()}
+function editIcon(i){const v=prompt('رابط '+s.icons[i].name,s.icons[i].url);if(v){s.icons[i].url=v;render()}}
+function delIcon(i){if(confirm('تحذف أيقونة '+s.icons[i].name+' وتنقصها من المتجر؟')){s.icons.splice(i,1);render()}}
+function resetAll(){if(confirm('ترجع التجريبية للأصل؟')){s=structuredClone(original);render()}}
+render();
+</script></body></html>

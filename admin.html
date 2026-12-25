@@ -34,6 +34,7 @@ else{const a=JSON.parse(saved);if(a.email===e&&a.hash===await hash(pw))gate.styl
 <button onclick="show('discounts',this)">🏷️ أكواد الخصم</button>
 <button onclick="show('reports',this)">📊 التقارير</button>
 <button onclick="show('backup',this)">💾 النسخ الاحتياطي والاستعادة</button>
+<button onclick="show('payship',this)">💳 الدفع والشحن</button>
 <button onclick="show('help',this)">🆘 المساعدة والبدائل</button>
 </aside>
 <main class="main">
@@ -89,6 +90,11 @@ else{const a=JSON.parse(saved);if(a.email===e&&a.hash===await hash(pw))gate.styl
 <section id="backup" class="card"><h2>💾 النسخ الاحتياطي والاستعادة</h2><p>كل حفظ في GitHub يسوي نسخة جديدة، ثانية وثالثة، وتقدر تسوي استعادة وترجع لأي نسخة قبلها. ومن هنا تنزّل نسخة إعدادات اللوحة وترجعها.</p><p><a href="https://github.com/yammm347257-ctrl/souqmuratab-web/commits/main" target="_blank">شوف نسخ GitHub المحفوظة</a></p>
 <button class="act" onclick="downloadBackup()">تنزيل نسخة احتياطية</button>
 <label>استعادة نسخة</label><input type="file" id="restoreFile" accept=".json"><button class="act gray" onclick="restoreBackup()">استعادة</button></section>
+<section id="payship" class="card"><h2>💳 الدفع والشحن</h2>
+<p>وسائل الدفع: فيزا، مدى، Apple Pay، ووسائل دفع أخرى تربط ببوابة الدفع بعد وثيقة العمل الحر والحساب البنكي.</p>
+<p>المنتجات الرقمية: لا شحن، تسليم ملف بعد الدفع. منتجات العمولة: الشحن ورسومه عند السوق قبل الدفع، ويتضح للزبون قبل ما يدفع.</p>
+<label>نص الشحن للزبون</label><textarea id="shipText">الشحن يتضح لك قبل الدفع حسب مدينتك، والمنتجات الرقمية تسلم ملفًا بلا شحن.</textarea>
+<button class="act" onclick="applyAll()">حفظ</button></section>
 <section id="help" class="card"><h2>🆘 المساعدة والبدائل</h2>
 <p>لو غاب نور: عدّل من هذه اللوحة، أو استعن بفني أو ذكاء اصطناعي يدخل اللوحة ويساعدك، وبعد ما ينتهي غيّر كلمة السر وينتهي دخوله.</p>
 <p>لا تحذف ملفات GitHub، ولا تغير روابط العمولة، ولا تلمس إعدادات Cloudflare إلا للتجديد.</p></section>

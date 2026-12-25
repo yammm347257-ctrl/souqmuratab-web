@@ -61,7 +61,15 @@ button.act{background:#14532d;color:#fff;border:0;border-radius:10px;padding:12p
 <section id="discounts" class="card"><h2>🏷️ أكواد الخصم</h2><p>أكواد خصم منتجاتنا الرقمية، وأكواد الأسواق تنشر في TikTok وInstagram بموافقتك.</p>
 <label>الكود</label><input id="couponCode"><label>نسبة الخصم %</label><input id="couponPct" type="number">
 <button class="act orange" onclick="addCoupon()">إضافة كود</button><div id="couponList"></div></section>
-<section id="reports" class="card"><h2>📊 التقارير</h2><p>المنتجات: <b id="rProducts"></b> — الطلبات: <b id="rOrders"></b> — الأقسام: <b id="rSections"></b></p><p>تقارير الزيارات والمبيعات تربط بعد الإطلاق وبدء البيع.</p></section>
+<section id="reports" class="card"><h2>📊 التقارير</h2><p>المنتجات: <b id="rProducts"></b> — الطلبات: <b id="rOrders"></b> — الأقسام: <b id="rSections"></b></p><p>كم دخل واحد المتجر، وكم خرج، وكم ضغط، وكم فعل، وكم ترك قبل الشراء.</p>
+<table><thead><tr><th>العداد</th><th>العدد</th></tr></thead><tbody>
+<tr><td>دخول المتجر</td><td id="mVisits">0</td></tr>
+<tr><td>خروج من المتجر</td><td id="mExits">0</td></tr>
+<tr><td>ضغطات شراء</td><td id="mClicks">0</td></tr>
+<tr><td>طلبات تمت</td><td id="mOrders">0</td></tr>
+<tr><td>ترك قبل الشراء</td><td id="mLeft">0</td></tr>
+</tbody></table>
+<p>هذه العدادات في اللوحة، وأرقام الزوار الحقيقية تربط بأداة قياس زيارات بعد موافقتك حتى تكون دقيقة.</p></section>
 <section id="backup" class="card"><h2>💾 النسخ الاحتياطي والاستعادة</h2><p>GitHub يحفظ تاريخ الموقع، وتقدر ترجع لأي نسخة قبل أي خراب. من هنا تنزّل نسخة إعدادات اللوحة وترجعها.</p>
 <button class="act" onclick="downloadBackup()">تنزيل نسخة احتياطية</button>
 <label>استعادة نسخة</label><input type="file" id="restoreFile" accept=".json"><button class="act gray" onclick="restoreBackup()">استعادة</button></section>
@@ -90,7 +98,7 @@ grid.innerHTML=s.products.filter(p=>p.active!==false).map(p=>`<div class="prod">
 iconsView.innerHTML=(s.icons||[]).map(x=>`<a href="${x.url}" title="${x.name}">${x.emoji}</a>`).join('');
 iconList.innerHTML=(s.icons||[]).map((x,i)=>`<div>${x.emoji} ${x.name} <button class="act gray" onclick="editIcon(${i})">تعديل</button><button class="act red" onclick="delIcon(${i})">حذف</button></div>`).join('');
 rows.innerHTML=s.products.map((p,i)=>`<tr style="opacity:${p.active===false?.45:1}"><td>${p.title}</td><td>${p.price} ر.س</td><td><button class="act gray" onclick="toggleP(${i})">${p.active===false?'تفعيل':'إيقاف'}</button><button class="act red" onclick="delP(${i})">حذف</button></td></tr>`).join('');
-count.textContent=s.products.length;rProducts.textContent=s.products.length;rOrders.textContent=(s.orders||[]).length;rSections.textContent=s.sections.length;
+count.textContent=s.products.length;rProducts.textContent=s.products.length;mVisits.textContent=s.metrics?.visits||0;mExits.textContent=s.metrics?.exits||0;mClicks.textContent=s.metrics?.clicks||0;mOrders.textContent=(s.orders||[]).length;mLeft.textContent=Math.max(0,(s.metrics?.visits||0)-(s.orders||[]).length);rOrders.textContent=(s.orders||[]).length;rSections.textContent=s.sections.length;
 orderRows.innerHTML=(s.orders||[]).map((o,i)=>`<tr><td>${o.product}</td><td>${o.customer}</td><td>${o.status}</td><td><button class="act gray" onclick="orderStatus(${i})">تغيير الحالة</button><button class="act red" onclick="delOrder(${i})">حذف</button></td></tr>`).join('');
 couponList.innerHTML=(s.coupons||[]).map((c,i)=>`<div>${c.code} — خصم ${c.pct}% <button class="act red" onclick="delCoupon(${i})">حذف</button></div>`).join('');localStorage.setItem('fullPanel',JSON.stringify(s));fill()}
 function applyAll(){['storeName','storeDesc','heroTitle','heroText','footerText','headColor','bgColor','btnColor','textColor','titleSize','cols',].forEach(k=>s[k]=document.getElementById(k).value);render();alert('انحفظ في التجريبية')}

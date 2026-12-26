@@ -38,23 +38,11 @@
   {
     "sku": "DIG-002",
     "section": "digital",
-    "title": "ميزانية الأسرة",
-    "short_desc": "تطبيق جوال عربي ينظم دخلك ومصروفاتك والباقي كل شهر، بأنواع تكتبها بنفسك وتقارير من تاريخ لتاريخ وإحصائية بيانية. يثبت أيقونة على جوالك ويحفظ بياناتك فيه.",
+    "title": "مصروف بيتي",
+    "short_desc": "تطبيق جوال عربي بسيط ينظم دخل البيت ومصروفاته والباقي، بتقارير من تاريخ لتاريخ وحفظ بياناتك في جوالك. يثبت أيقونة ويتفعل من رابطه مباشرة.",
     "price_sar": 24,
     "source_platform": "souqmuratab",
-    "affiliate_url": "https://budget.souqmuratab.com/?code=BUD-SJC5YN3Z",
-    "image_url": "",
-    "expires_at": "",
-    "fulfillment_type": "digital_instant"
-  },
-  {
-    "sku": "DIG-003",
-    "section": "digital",
-    "title": "حساب السعرات الحرارية والوزن",
-    "short_desc": "تطبيق جوال عربي يحسب احتياجك اليومي من السعرات والبروتين والكربوهيدرات والدهون، مع مؤشر كتلة الجسم وتسجيل وزنك ورسم تطوره. يثبت أيقونة على جوالك ويحفظ بياناتك فيه.",
-    "price_sar": 19,
-    "source_platform": "souqmuratab",
-    "affiliate_url": "https://calories.souqmuratab.com/?code=CAL-Q2WX3A5S",
+    "affiliate_url": "https://budget.souqmuratab.com/?code=MAS-6NZZOS80",
     "image_url": "",
     "expires_at": "",
     "fulfillment_type": "digital_instant"

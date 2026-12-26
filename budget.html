@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ميزانية الأسرة | سوق مرتب</title>
+    <!-- خط Tajawal العربي الواضح والهادئ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* متغيرات الألوان والتصميم الهادئ */
+        :root {
+            --bg-cream: #F8F9F7;
+            --card-white: #FFFFFF;
+            --primary-green: #2F7D63;
+            --primary-green-light: #E8F3EF;
+            --coral-red: #D96B5E;
+            --coral-red-light: #FBECEB;
+            --text-dark: #24302C;
+            --text-muted: #6C7A75;
+            --border-soft: #EAECE9;
+            --shadow-soft: 0 4px 20px rgba(36, 48, 44, 0.05);
+            --radius-lg: 22px;
+            --radius-md: 16px;
+            --radius-sm: 12px;
+        }
+
+        /* إعادة ضبط أساسية */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.5;
+            padding-bottom: 100px; /* مساحة للشريط السفلي */
+            min-height: 100vh;
+        }
+
+        /* حاوية التطبيق بعرض مناسب للجوال */
+        .app-container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        /* الترويسة العلوية */
+        .app-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            padding: 4px 2px;
+        }
+
+        .brand-title {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-title h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            letter-spacing: -0.3px;
+        }
+
+        .brand-title span {
+            font-size: 0.85rem;
+            color: var(--primary-green);
+            font-weight: 500;
+        }
+
+        .brand-badge {
+            width: 44px;
+            height: 44px;
+            background: var(--primary-green-light);
+            color: var(--primary-green);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* البطاقات الأساسية */
+        .card {
+            background: var(--card-white);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--border-soft);
+            margin-bottom: 14px;
+        }
+
+        /* اختيار الشهر */
+        .month-picker-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            gap: 12px;
+        }
+
+        .month-picker-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text-dark);
+        }
+
+        .month-input {
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            background: var(--primary-green-light);
+            border: none;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* بطاقة الباقي (الرئيسية) */
+        .balance-card {
+            text-align: center;
+            padding: 24px 18px;
+            background: linear-gradient(145deg, #FFFFFF 0%, #F4F9F7 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .balance-label {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .balance-amount {
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: var(--primary-green);
+            direction: ltr;
+            display: inline-block;
+        }
+
+        .balance-amount.negative {
+            color: var(--coral-red);
+        }
+
+        .currency-tag {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        /* شبكة ملخص الدخل والمصروفات */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .summary-box {
+            background: var(--card-white);
+            border-radius: var(--radius-lg);
+            padding: 16px 14px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--border-soft);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        .summary-box:active {
+            transform: scale(0.97);
+        }
+
+        .icon-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+
+        .icon-income {
+            background: var(--primary-green-light);
+            color: var(--primary-green);
+        }
+
+        .icon-expense {
+            background: var(--coral-red-light);
+            color: var(--coral-red);
+        }
+
+        .summary-title {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .summary-val {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-top: 2px;
+            direction: ltr;
+        }
+
+        .val-green { color: var(--primary-green); }
+        .val-red { color: var(--coral-red); }
+
+        .summary-hint {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+            opacity: 0.85;
+        }
+
+        /* أزرار الإضافة الكبيرة */
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .btn-big {
+            font-family: inherit;
+            font-size: 1.1rem;
+            font-weight: 700;
+            padding: 16px 12px;
+            border-radius: var(--radius-md);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+
+        .btn-big:active {
+            transform: scale(0.97);
+        }
+
+        .btn-income {
+            background-color: var(--primary-green);
+            color: #FFFFFF;
+        }
+
+        .btn-expense {
+            background-color: var(--coral-red);
+            color: #FFFFFF;
+        }
+
+        .btn-soft {
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            border: 1px solid var(--border-soft);
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 700;
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .btn-soft:active {
+            background-color: #EBEEEA;
+        }
+
+        /* النماذج والحقول */
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--text-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            font-family: inherit;
+            font-size: 1.05rem;
+            padding: 13px 14px;
+            border: 1.5px solid var(--border-soft);
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-green);
+            background-color: #FFFFFF;
+        }
+
+        /* الشاشات والتبديل */
+        .screen {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* الشريط السفلي الثابت (3 أيقونات فقط) */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border-soft);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 10px 8px calc(10px + env(safe-area-inset-bottom));
+            z-index: 100;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        .nav-item {
+            background: none;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 6px 18px;
+            border-radius: 16px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item svg {
+            width: 26px;
+            height: 26px;
+            stroke-width: 2.1;
+        }
+
+        .nav-item.active {
+            color: var(--primary-green);
+            background-color: var(--primary-green-light);
+        }
+
+        /* قائمة الأنواع في شاشة الإضافات */
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .add-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .add-row .form-control {
+            flex: 1;
+            padding: 11px 14px;
+        }
+
+        .btn-add-inline {
+            background: var(--primary-green);
+            color: #FFF;
+            border: none;
+            border-radius: var(--radius-sm);
+            padding: 0 18px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-add-inline.expense {
+            background: var(--coral-red);
+        }
+
+        .tags-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag-chip {
+            background: var(--bg-cream);
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 8px 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .tag-delete {
+            background: var(--coral-red-light);
+            color: var(--coral-red);
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        /* شاشة الإحصائية والتقرير */
+        .date-range-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .chart-bar-item {
+            margin-bottom: 14px;
+        }
+
+        .chart-bar-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .chart-bar-track {
+            width: 100%;
+            height: 14px;
+            background-color: var(--bg-cream);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .chart-bar-fill {
+            height: 100%;
+            border-radius: 99px;
+            background-color: var(--coral-red);
+            transition: width 0.5s ease;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 24px 12px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* النوافذ المنبثقة (Modals) */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(36, 48, 44, 0.45);
+            backdrop-filter: blur(3px);
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 200;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-sheet {
+            background: #FFFFFF;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 26px 26px 0 0;
+            padding: 22px 20px calc(24px + env(safe-area-inset-bottom));
+            max-height: 85vh;
+            overflow-y: auto;
+            animation: slideUp 0.25s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .btn-close {
+            background: var(--bg-cream);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        /* عناصر القائمة السريعة داخل النافذة المنبثقة */
+        .quick-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-sm);
+            margin-bottom: 10px;
+            background: var(--bg-cream);
+        }
+
+        .quick-item-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .quick-item-title {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .quick-item-date {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .quick-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quick-item-amount {
+            font-weight: 800;
+            font-size: 1.05rem;
+            direction: ltr;
+        }
+
+        .btn-trash {
+            background: var(--coral-red-light);
+            color: var(--coral-red);
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        /* رسالة التأكيد اللطيفة (Toast) */
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: var(--text-dark);
+            color: #FFFFFF;
+            padding: 12px 22px;
+            border-radius: 99px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            z-index: 300;
+            transition: transform 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .backup-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-danger-outline {
+            background: transparent;
+            color: var(--coral-red);
+            border: 1.5px solid var(--coral-red);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- رسالة التنبيه العلوية -->
+    <div id="toast" class="toast">تم الحفظ بنجاح</div>
+
+    <div class="app-container">
+        <!-- ترويسة التطبيق -->
+        <header class="app-header">
+            <div class="brand-title">
+                <h1>ميزانية الأسرة</h1>
+                <span>سوق مرتب</span>
+            </div>
+            <div class="brand-badge" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path>
+                    <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path>
+                </svg>
+            </div>
+        </header>
+
+        <!-- ================= شاشة الرئيسية ================= -->
+        <section id="screen-home" class="screen active">
+            <!-- اختيار الشهر -->
+            <div class="card month-picker-card">
+                <div class="month-picker-label">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>الشهر:</span>
+                </div>
+                <input type="month" id="home-month-picker" class="month-input">
+            </div>
+
+            <!-- بطاقة الباقي -->
+            <div class="card balance-card">
+                <div class="balance-label">الباقي لهذا الشهر</div>
+                <div id="home-balance" class="balance-amount">0</div>
+                <div class="currency-tag">ريال</div>
+            </div>
+
+            <!-- ملخص الدخل والمصروفات (قابلة للضغط لعرض السجل السريع والحذف) -->
+            <div class="summary-grid">
+                <div class="summary-box" onclick="openQuickListModal('income')">
+                    <div class="icon-circle icon-income">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="19" x2="12" y2="5"></line>
+                            <polyline points="5 12 12 5 19 12"></polyline>
+                        </svg>
+                    </div>
+                    <div class="summary-title">الدخل</div>
+                    <div id="home-income" class="summary-val val-green">0</div>
+                    <div class="summary-hint">اضغط للعرض أو الحذف</div>
+                </div>
+
+                <div class="summary-box" onclick="openQuickListModal('expense')">
+                    <div class="icon-circle icon-expense">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <polyline points="19 12 12 19 5 12"></polyline>
+                        </svg>
+                    </div>
+                    <div class="summary-title">المصروفات</div>
+                    <div id="home-expense" class="summary-val val-red">0</div>
+                    <div class="summary-hint">اضغط للعرض أو الحذف</div>
+                </div>
+            </div>
+
+            <!-- أزرار الإضافة الكبيرة -->
+            <div class="action-buttons">
+                <button class="btn-big btn-income" onclick="openEntryModal('income')">
+                    <span>+ دخل</span>
+                </button>
+                <button class="btn-big btn-expense" onclick="openEntryModal('expense')">
+                    <span>+ مصروف</span>
+                </button>
+            </div>
+
+            <!-- ملاحظة لطيفة عن الحفظ التلقائي -->
+            <div class="card" style="padding: 14px 16px; display: flex; align-items: center; gap: 10px; background: #F4F7F5;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F7D63" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                <span style="font-size: 0.9rem; color: var(--text-muted); font-weight: 500;">
+                    بياناتك تُحفظ تلقائياً في جهازك. يمكنك إضافة أنواع جديدة من تبويب <strong>إضافات</strong>.
+                </span>
+            </div>
+        </section>
+
+        <!-- ================= شاشة إحصائية (التقرير) ================= -->
+        <section id="screen-stats" class="screen">
+            <div class="card">
+                <div class="section-title">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary-green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>تقرير الفترة</span>
+                </div>
+                <div class="date-range-grid">
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label class="form-label" for="stat-from">من تاريخ</label>
+                        <input type="date" id="stat-from" class="form-control">
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label class="form-label" for="stat-to">إلى تاريخ</label>
+                        <input type="date" id="stat-to" class="form-control">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ملخص الفترة -->
+            <div class="summary-grid" style="grid-template-columns: 1fr 1fr 1fr; gap: 8px;">
+                <div class="card" style="padding: 12px 8px; text-align: center; margin-bottom:0;">
+                    <div class="summary-title" style="font-size: 0.85rem;">الدخل</div>
+                    <div id="stat-income" class="summary-val val-green" style="font-size: 1.1rem;">0</div>
+                </div>
+                <div class="card" style="padding: 12px 8px; text-align: center; margin-bottom:0;">
+                    <div class="summary-title" style="font-size: 0.85rem;">المصروفات</div>
+                    <div id="stat-expense" class="summary-val val-red" style="font-size: 1.1rem;">0</div>
+                </div>
+                <div class="card" style="padding: 12px 8px; text-align: center; margin-bottom:0;">
+                    <div class="summary-title" style="font-size: 0.85rem;">الباقي</div>
+                    <div id="stat-balance" class="summary-val val-green" style="font-size: 1.1rem;">0</div>
+                </div>
+            </div>
+
+            <!-- الرسم البياني التفصيلي للصرف -->
+            <div class="card" style="margin-top: 14px;">
+                <div class="section-title">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--coral-red)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                    <span>توزيع الصرف على كل نوع</span>
+                </div>
+                <div id="stat-bars-container">
+                    <!-- يتم تعبئتها بالجافاسكربت -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= شاشة إضافات (الإعدادات والأنواع والنسخ) ================= -->
+        <section id="screen-settings" class="screen">
+            <!-- إدارة أنواع الدخل -->
+            <div class="card">
+                <div class="section-title" style="color: var(--primary-green);">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span>أنواع الدخل</span>
+                </div>
+                <div class="add-row">
+                    <input type="text" id="new-income-cat" class="form-control" placeholder="مثال: عمل إضافي، مكافأة...">
+                    <button class="btn-add-inline" onclick="addCategory('income')">إضافة</button>
+                </div>
+                <div id="income-tags-list" class="tags-list"></div>
+            </div>
+
+            <!-- إدارة أنواع المصروفات -->
+            <div class="card">
+                <div class="section-title" style="color: var(--coral-red);">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span>أنواع المصروفات</span>
+                </div>
+                <div class="add-row">
+                    <input type="text" id="new-expense-cat" class="form-control" placeholder="مثال: إيجار، تعليم، مطاعم...">
+                    <button class="btn-add-inline expense" onclick="addCategory('expense')">إضافة</button>
+                </div>
+                <div id="expense-tags-list" class="tags-list"></div>
+            </div>
+
+            <!-- النسخ الاحتياطي -->
+            <div class="card">
+                <div class="section-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-dark)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>النسخ الاحتياطي للبيانات</span>
+                </div>
+                <div class="backup-btns">
+                    <button class="btn-soft" onclick="exportBackup()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        <span>تنزيل نسخة احتياطية</span>
+                    </button>
+
+                    <button class="btn-soft" onclick="document.getElementById('import-file').click()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        <span>استعادة نسخة احتياطية</span>
+                    </button>
+                    <input type="file" id="import-file" accept=".json" style="display:none;" onchange="importBackup(event)">
+
+                    <button class="btn-soft btn-danger-outline" onclick="openConfirmResetModal()" style="margin-top: 6px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                        <span>مسح جميع البيانات</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ================= الشريط السفلي الثابت ================= -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" data-target="screen-home" onclick="switchScreen('screen-home', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>الرئيسية</span>
+        </button>
+
+        <button class="nav-item" data-target="screen-stats" onclick="switchScreen('screen-stats', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <span>إحصائية</span>
+        </button>
+
+        <button class="nav-item" data-target="screen-settings" onclick="switchScreen('screen-settings', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>إضافات</span>
+        </button>
+    </nav>
+
+    <!-- ================= نافذة إضافة دخل / مصروف ================= -->
+    <div id="entry-modal" class="modal-overlay" onclick="if(event.target===this) closeModal('entry-modal')">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <h2 id="entry-modal-title" class="modal-title">إضافة جديد</h2>
+                <button class="btn-close" onclick="closeModal('entry-modal')">×</button>
+            </div>
+            <form id="entry-form" onsubmit="saveEntry(event)">
+                <input type="hidden" id="entry-type">
+                <div class="form-group">
+                    <label class="form-label" for="entry-category">النوع</label>
+                    <select id="entry-category" class="form-control" required></select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="entry-amount">المبلغ (ريال)</label>
+                    <input type="number" id="entry-amount" class="form-control" placeholder="0" step="0.01" min="0.01" inputmode="decimal" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="entry-date">التاريخ</label>
+                    <input type="date" id="entry-date" class="form-control" required>
+                </div>
+                <button type="submit" id="entry-submit-btn" class="btn-big btn-income" style="width: 100%; margin-top: 8px;">
+                    حفظ العملية
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= نافذة السجل السريع والحذف داخل الرئيسية ================= -->
+    <div id="quick-list-modal" class="modal-overlay" onclick="if(event.target===this) closeModal('quick-list-modal')">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <h2 id="quick-list-title" class="modal-title">تفاصيل الشهر</h2>
+                <button class="btn-close" onclick="closeModal('quick-list-modal')">×</button>
+            </div>
+            <div id="quick-list-content"></div>
+        </div>
+    </div>
+
+    <!-- ================= نافذة تأكيد مسح البيانات ================= -->
+    <div id="confirm-reset-modal" class="modal-overlay" onclick="if(event.target===this) closeModal('confirm-reset-modal')">
+        <div class="modal-sheet" style="text-align: center;">
+            <h2 class="modal-title" style="color: var(--coral-red); margin-bottom: 10px;">تأكيد مسح البيانات</h2>
+            <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 1rem;">
+                هل أنت متأكد من مسح جميع العمليات والعودة للأنواع الافتراضية؟ يُنصح بتنزيل نسخة احتياطية أولاً.
+            </p>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <button class="btn-soft" onclick="closeModal('confirm-reset-modal')">إلغاء</button>
+                <button class="btn-big btn-expense" style="padding: 12px;" onclick="resetAllData()">نعم، امسح</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           إدارة البيانات والتخزين المحلي (localStorage)
+        ========================================================= */
+        const STORAGE_KEY = 'souq_murattab_family_budget_v1';
+
+        const DEFAULT_DATA = {
+            incomeCategories: ['راتب'], // يبدأ براتب فقط كما طُلب
+            expenseCategories: ['بقالة', 'فواتير', 'مواصلات'],
+            transactions: []
+        };
+
+        let appData = loadData();
+        let currentQuickListType = 'expense';
+
+        function loadData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return JSON.parse(JSON.stringify(DEFAULT_DATA));
+                const parsed = JSON.parse(raw);
+                return {
+                    incomeCategories: Array.isArray(parsed.incomeCategories) && parsed.incomeCategories.length ? parsed.incomeCategories : ['راتب'],
+                    expenseCategories: Array.isArray(parsed.expenseCategories) ? parsed.expenseCategories : ['بقالة', 'فواتير', 'مواصلات'],
+                    transactions: Array.isArray(parsed.transactions) ? parsed.transactions : []
+                };
+            } catch (e) {
+                return JSON.parse(JSON.stringify(DEFAULT_DATA));
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+        }
+
+        /* =========================================================
+           دوال مساعدة للتاريخ والأرقام والتنبيهات
+        ========================================================= */
+        function getTodayISO() {
+            const d = new Date();
+            const yyyy = d.getFullYear();
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            return `${yyyy}-${mm}-${dd}`;
+        }
+
+        function getCurrentMonthISO() {
+            return getTodayISO().slice(0, 7);
+        }
+
+        function getFirstDayOfMonthISO() {
+            return `${getCurrentMonthISO()}-01`;
+        }
+
+        function formatNumber(num) {
+            return Number(num || 0).toLocaleString('en-US', {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 2
+            });
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+        }
+
+        /* =========================================================
+           التنقل بين الشاشات
+        ========================================================= */
+        function switchScreen(screenId, btnEl) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+
+            document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+            btnEl.classList.add('active');
+
+            if (screenId === 'screen-home') renderHome();
+            if (screenId === 'screen-stats') renderStats();
+            if (screenId === 'screen-settings') renderSettings();
+        }
+
+        /* =========================================================
+           تحديث شاشة الرئيسية
+        ========================================================= */
+        function renderHome() {
+            const selectedMonth = document.getElementById('home-month-picker').value || getCurrentMonthISO();
+            const monthItems = appData.transactions.filter(t => t.date.startsWith(selectedMonth));
+
+            let totalIncome = 0;
+            let totalExpense = 0;
+
+            monthItems.forEach(t => {
+                if (t.type === 'income') totalIncome += Number(t.amount);
+                else totalExpense += Number(t.amount);
+            });
+
+            const balance = totalIncome - totalExpense;
+
+            document.getElementById('home-income').textContent = formatNumber(totalIncome);
+            document.getElementById('home-expense').textContent = formatNumber(totalExpense);
+
+            const balEl = document.getElementById('home-balance');
+            balEl.textContent = formatNumber(balance);
+            if (balance < 0) balEl.classList.add('negative');
+            else balEl.classList.remove('negative');
+        }
+
+        /* =========================================================
+           إضافة دخل أو مصروف
+        ========================================================= */
+        function openEntryModal(type) {
+            document.getElementById('entry-type').value = type;
+            document.getElementById('entry-amount').value = '';
+            document.getElementById('entry-date').value = getTodayISO();
+
+            const titleEl = document.getElementById('entry-modal-title');
+            const submitBtn = document.getElementById('entry-submit-btn');
+            const selectEl = document.getElementById('entry-category');
+
+            const cats = type === 'income' ? appData.incomeCategories : appData.expenseCategories;
+            selectEl.innerHTML = '';
+
+            if (cats.length === 0) {
+                const opt = document.createElement('option');
+                opt.value = '';
+                opt.textContent = 'أضف نوعاً أولاً من شاشة إضافات';
+                selectEl.appendChild(opt);
+            } else {
+                cats.forEach(c => {
+                    const opt = document.createElement('option');
+                    opt.value = c;
+                    opt.textContent = c;
+                    selectEl.appendChild(opt);
+                });
+            }
+
+            if (type === 'income') {
+                titleEl.textContent = 'إضافة دخل جديد';
+                submitBtn.className = 'btn-big btn-income';
+                submitBtn.textContent = 'حفظ الدخل';
+            } else {
+                titleEl.textContent = 'إضافة مصروف جديد';
+                submitBtn.className = 'btn-big btn-expense';
+                submitBtn.textContent = 'حفظ المصروف';
+            }
+
+            document.getElementById('entry-modal').classList.add('open');
+        }
+
+        function saveEntry(e) {
+            e.preventDefault();
+            const type = document.getElementById('entry-type').value;
+            const category = document.getElementById('entry-category').value;
+            const amount = parseFloat(document.getElementById('entry-amount').value);
+            const date = document.getElementById('entry-date').value;
+
+            if (!category) {
+                showToast('الرجاء إضافة نوع أولاً من قسم إضافات');
+                return;
+            }
+            if (isNaN(amount) || amount <= 0) {
+                showToast('الرجاء إدخال مبلغ صحيح');
+                return;
+            }
+
+            const newTx = {
+                id: Date.now().toString() + Math.random().toString(36).slice(2, 6),
+                type,
+                category,
+                amount,
+                date
+            };
+
+            appData.transactions.push(newTx);
+            saveData();
+
+            // تحديث اختيار الشهر ليكون شهر العملية المضافة إن أراد المستخدم رؤيتها فوراً
+            document.getElementById('home-month-picker').value = date.slice(0, 7);
+
+            closeModal('entry-modal');
+            renderHome();
+            showToast(type === 'income' ? 'تمت إضافة الدخل' : 'تمت إضافة المصروف');
+        }
+
+        /* =========================================================
+           نافذة السجل السريع والحذف (بدون تبويب حركاتي)
+        ========================================================= */
+        function openQuickListModal(type) {
+            currentQuickListType = type;
+            const selectedMonth = document.getElementById('home-month-picker').value || getCurrentMonthISO();
+            const titleEl = document.getElementById('quick-list-title');
+            titleEl.textContent = type === 'income' ? `تفاصيل الدخل (${selectedMonth})` : `تفاصيل المصروفات (${selectedMonth})`;
+
+            const container = document.getElementById('quick-list-content');
+            const items = appData.transactions
+                .filter(t => t.type === type && t.date.startsWith(selectedMonth))
+                .sort((a, b) => b.date.localeCompare(a.date));
+
+            if (items.length === 0) {
+                container.innerHTML = `<div class="empty-state">لا توجد عمليات مسجلة في هذا الشهر.</div>`;
+            } else {
+                container.innerHTML = items.map(item => `
+                    <div class="quick-item">
+                        <div class="quick-item-info">
+                            <span class="quick-item-title">${escapeHtml(item.category)}</span>
+                            <span class="quick-item-date">${item.date}</span>
+                        </div>
+                        <div class="quick-item-actions">
+                            <span class="quick-item-amount ${type === 'income' ? 'val-green' : 'val-red'}">
+                                ${formatNumber(item.amount)}
+                            </span>
+                            <button class="btn-trash" onclick="deleteTransaction('${item.id}')" title="حذف">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            document.getElementById('quick-list-modal').classList.add('open');
+        }
+
+        function deleteTransaction(id) {
+            appData.transactions = appData.transactions.filter(t => t.id !== id);
+            saveData();
+            renderHome();
+            openQuickListModal(currentQuickListType);
+            showToast('تم حذف العملية');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('open');
+        }
+
+        /* =========================================================
+           شاشة إضافات (الأنواع والنسخ الاحتياطي)
+        ========================================================= */
+        function renderSettings() {
+            const incContainer = document.getElementById('income-tags-list');
+            incContainer.innerHTML = appData.incomeCategories.map((cat, idx) => `
+                <div class="tag-chip">
+                    <span>${escapeHtml(cat)}</span>
+                    <button class="tag-delete" onclick="removeCategory('income', ${idx})" title="حذف">×</button>
+                </div>
+            `).join('');
+
+            const expContainer = document.getElementById('expense-tags-list');
+            expContainer.innerHTML = appData.expenseCategories.map((cat, idx) => `
+                <div class="tag-chip">
+                    <span>${escapeHtml(cat)}</span>
+                    <button class="tag-delete" onclick="removeCategory('expense', ${idx})" title="حذف">×</button>
+                </div>
+            `).join('');
+        }
+
+        function addCategory(type) {
+            const inputId = type === 'income' ? 'new-income-cat' : 'new-expense-cat';
+            const inputEl = document.getElementById(inputId);
+            const name = inputEl.value.trim();
+
+            if (!name) return;
+
+            const list = type === 'income' ? appData.incomeCategories : appData.expenseCategories;
+            if (list.includes(name)) {
+                showToast('هذا النوع موجود بالفعل');
+                return;
+            }
+
+            list.push(name);
+            inputEl.value = '';
+            saveData();
+            renderSettings();
+            showToast('تمت إضافة النوع وحفظه');
+        }
+
+        function removeCategory(type, index) {
+            const list = type === 'income' ? appData.incomeCategories : appData.expenseCategories;
+            if (type === 'income' && list.length <= 1) {
+                showToast('يجب الإبقاء على نوع دخل واحد على الأقل');
+                return;
+            }
+            list.splice(index, 1);
+            saveData();
+            renderSettings();
+            showToast('تم حذف النوع');
+        }
+
+        function exportBackup() {
+            const dataStr = JSON.stringify(appData, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `ميزانية-الأسرة-${getTodayISO()}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('تم تنزيل النسخة الاحتياطية');
+        }
+
+        function importBackup(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (!parsed || !Array.isArray(parsed.transactions)) {
+                        throw new Error('ملف غير صالح');
+                    }
+                    appData = {
+                        incomeCategories: Array.isArray(parsed.incomeCategories) && parsed.incomeCategories.length ? parsed.incomeCategories : ['راتب'],
+                        expenseCategories: Array.isArray(parsed.expenseCategories) ? parsed.expenseCategories : [],
+                        transactions: parsed.transactions
+                    };
+                    saveData();
+                    renderSettings();
+                    renderHome();
+                    showToast('تمت استعادة البيانات بنجاح');
+                } catch (err) {
+                    showToast('عذراً، الملف غير صالح');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        function openConfirmResetModal() {
+            document.getElementById('confirm-reset-modal').classList.add('open');
+        }
+
+        function resetAllData() {
+            appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            saveData();
+            closeModal('confirm-reset-modal');
+            renderSettings();
+            renderHome();
+            showToast('تم مسح جميع البيانات');
+        }
+
+        /* =========================================================
+           شاشة إحصائية (تقرير من تاريخ إلى تاريخ + رسم بياني)
+        ========================================================= */
+        function renderStats() {
+            const fromDate = document.getElementById('stat-from').value;
+            const toDate = document.getElementById('stat-to').value;
+
+            const filtered = appData.transactions.filter(t => {
+                if (fromDate && t.date < fromDate) return false;
+                if (toDate && t.date > toDate) return false;
+                return true;
+            });
+
+            let totalIncome = 0;
+            let totalExpense = 0;
+            const expenseByCat = {};
+
+            filtered.forEach(t => {
+                const amt = Number(t.amount);
+                if (t.type === 'income') {
+                    totalIncome += amt;
+                } else {
+                    totalExpense += amt;
+                    expenseByCat[t.category] = (expenseByCat[t.category] || 0) + amt;
+                }
+            });
+
+            const balance = totalIncome - totalExpense;
+
+            document.getElementById('stat-income').textContent = formatNumber(totalIncome);
+            document.getElementById('stat-expense').textContent = formatNumber(totalExpense);
+
+            const balEl = document.getElementById('stat-balance');
+            balEl.textContent = formatNumber(balance);
+            balEl.className = `summary-val ${balance < 0 ? 'val-red' : 'val-green'}`;
+
+            const barsContainer = document.getElementById('stat-bars-container');
+            const entries = Object.entries(expenseByCat).sort((a, b) => b[1] - a[1]);
+
+            if (entries.length === 0) {
+                barsContainer.innerHTML = `<div class="empty-state">لا توجد مصروفات مسجلة في هذه الفترة.</div>`;
+                return;
+            }
+
+            barsContainer.innerHTML = entries.map(([cat, amount]) => {
+                const pct = totalExpense > 0 ? Math.round((amount / totalExpense) * 100) : 0;
+                return `
+                    <div class="chart-bar-item">
+                        <div class="chart-bar-header">
+                            <span>${escapeHtml(cat)}</span>
+                            <span style="direction:ltr;">${formatNumber(amount)} ريال (${pct}%)</span>
+                        </div>
+                        <div class="chart-bar-track">
+                            <div class="chart-bar-fill" style="width: ${pct}%;"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, function(m) {
+                return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
+            });
+        }
+
+        /* =========================================================
+           التهيئة عند تشغيل التطبيق
+        ========================================================= */
+        window.addEventListener('DOMContentLoaded', () => {
+            const monthPicker = document.getElementById('home-month-picker');
+            monthPicker.value = getCurrentMonthISO();
+            monthPicker.addEventListener('change', renderHome);
+
+            const statFrom = document.getElementById('stat-from');
+            const statTo = document.getElementById('stat-to');
+            statFrom.value = getFirstDayOfMonthISO();
+            statTo.value = getTodayISO();
+            statFrom.addEventListener('change', renderStats);
+            statTo.addEventListener('change', renderStats);
+
+            renderHome();
+            renderSettings();
+        });
+    </script>
+</body>
+</html>

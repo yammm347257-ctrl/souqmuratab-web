@@ -34,5 +34,17 @@
     "image_url": "images/DIG-001.jpg",
     "expires_at": "",
     "fulfillment_type": "digital_instant"
+  },
+  {
+    "sku": "DIG-002",
+    "section": "digital",
+    "title": "ميزانية الأسرة",
+    "short_desc": "تطبيق أيقونات بسيط ينظم دخلك ومصروفاتك والباقي، بتقارير من تاريخ لتاريخ وحفظ بياناتك.",
+    "price_sar": 24,
+    "source_platform": "souqmuratab",
+    "affiliate_url": "budget.html",
+    "image_url": "",
+    "expires_at": "",
+    "fulfillment_type": "digital_instant"
   }
 ]
